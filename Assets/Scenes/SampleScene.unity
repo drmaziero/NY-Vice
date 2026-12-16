@@ -245,7 +245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &147207869
 Animator:
   serializedVersion: 5
@@ -605,7 +605,7 @@ GameObject:
   - component: {fileID: 695330416}
   - component: {fileID: 695330415}
   m_Layer: 0
-  m_Name: Dodge
+  m_Name: Others
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -652,7 +652,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 6dc4e7f99b8bb4e9dbe1751ff25d01e4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 80e86715b6789495ca39978b3fd837e6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -673,7 +673,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1.5, z: 0}
-  m_LocalScale: {x: 0.9, y: 1, z: 1}
+  m_LocalScale: {x: 0.94, y: 0.98, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -771,11 +771,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2957394737531662217, guid: 6a7469e9ab8584829a692846f5b7e73e, type: 3}
       propertyPath: m_Size.x
-      value: 1.9844961
+      value: 1.9768339
       objectReference: {fileID: 0}
     - target: {fileID: 2957394737531662217, guid: 6a7469e9ab8584829a692846f5b7e73e, type: 3}
       propertyPath: m_Size.y
-      value: 1.9844961
+      value: 1.9768339
       objectReference: {fileID: 0}
     - target: {fileID: 2957394737531662217, guid: 6a7469e9ab8584829a692846f5b7e73e, type: 3}
       propertyPath: m_Sprite
@@ -1391,7 +1391,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4c86296bdbb6f4662a66ff6a70637f60, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 758146c9254b741d79b5aba9bd30e389, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1552,7 +1552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<NextAnimation>k__BackingField
-      value: Base Layer.Dodge
+      value: Base Layer.CombatMotion.Walk
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<ParameterName>k__BackingField
@@ -1624,11 +1624,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[1].<CurrentAnimation>k__BackingField
-      value: Base Layer.Dodge
+      value: Base Layer.CombatMotion.Walk
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[1].<TimeToTransition>k__BackingField
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[2].<CurrentAnimation>k__BackingField
@@ -2292,7 +2292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[4].<TransitionParameters>k__BackingField.Array.data[10].<HitTypeValue>k__BackingField
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[4].<TransitionParameters>k__BackingField.Array.data[1].<ParameterName>k__BackingField
@@ -2856,7 +2856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[3].<ParameterValue>k__BackingField
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[4].<ParameterValue>k__BackingField
@@ -2864,7 +2864,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[5].<ParameterValue>k__BackingField
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[6].<ParameterValue>k__BackingField
@@ -2972,6 +2972,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[1].<TransitionParameters>k__BackingField.Array.data[3].<ParameterValue>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
+      propertyPath: <Transitions>k__BackingField.Array.data[1].<TransitionParameters>k__BackingField.Array.data[4].<ParameterValue>k__BackingField
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
@@ -3683,6 +3687,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
+      propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[11].<ParameterValue>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[12].<ParameterValue>k__BackingField
       value: 0
       objectReference: {fileID: 0}
@@ -3692,6 +3700,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
       propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[14].<ParameterValue>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
+      propertyPath: <Transitions>k__BackingField.Array.data[0].<TransitionParameters>k__BackingField.Array.data[17].<ParameterValue>k__BackingField
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5722011371099670792, guid: c33a60c19ae4b42339591d9623eddea0, type: 3}
