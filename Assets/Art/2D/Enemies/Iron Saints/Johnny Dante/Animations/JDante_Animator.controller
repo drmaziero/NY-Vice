@@ -873,6 +873,18 @@ AnimatorTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 1
+--- !u!114 &-4209823256154522459
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f62ff55da2423b8789470fabf16091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1101 &-4190258304512246296
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -1181,12 +1193,12 @@ AnimatorStateMachine:
   m_AnyStateTransitions: []
   m_EntryTransitions: []
   m_StateMachineTransitions:
-  - first: {fileID: -989211824528665597}
-    second:
-    - {fileID: -4477438312159076432}
   - first: {fileID: 4049636959304682857}
     second:
     - {fileID: 6446649002155794721}
+  - first: {fileID: -989211824528665597}
+    second:
+    - {fileID: -4477438312159076432}
   - first: {fileID: -8757283469623336205}
     second:
     - {fileID: -1688179217902438917}
@@ -1665,12 +1677,12 @@ AnimatorStateMachine:
     second:
     - {fileID: 5299401779723100705}
     - {fileID: -321579825705140110}
-  - first: {fileID: -3019665392318654982}
-    second:
-    - {fileID: 6037695026522635401}
   - first: {fileID: -7722132291057360080}
     second:
     - {fileID: -7763494367252852941}
+  - first: {fileID: -3019665392318654982}
+    second:
+    - {fileID: 6037695026522635401}
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: 40, y: 0, z: 0}
   m_EntryPosition: {x: 40, y: 120, z: 0}
@@ -2283,7 +2295,8 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 8158878913968010460}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: -4209823256154522459}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
