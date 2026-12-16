@@ -1,0 +1,20 @@
+{
+    "name": "Manager",
+    "rootNamespace": "",
+    "references": [
+        "GUID:07e7e3b7cf57c43c6bf6de3360216399",
+        "GUID:d86853fd4514648c0a08773acd1468ea",
+        "GUID:6a6b38ce0d9e54c859726431d9faadca",
+        "GUID:4755d0a876bff413ba2de5bdc68ccbb3",
+        "GUID:9097bf9e105b6462da021b4f3792a3c4"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

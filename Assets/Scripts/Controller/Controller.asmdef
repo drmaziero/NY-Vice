@@ -1,0 +1,18 @@
+{
+    "name": "Controller",
+    "rootNamespace": "",
+    "references": [
+        "GUID:07e7e3b7cf57c43c6bf6de3360216399",
+        "GUID:d86853fd4514648c0a08773acd1468ea",
+        "GUID:6a6b38ce0d9e54c859726431d9faadca"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
