@@ -11,6 +11,9 @@ GameObject:
   - component: {fileID: 3717144813464762313}
   - component: {fileID: 8922626349024699776}
   - component: {fileID: 8195876552609600844}
+  - component: {fileID: 3241502096360711263}
+  - component: {fileID: 5752016930677312049}
+  - component: {fileID: 3373289848957143204}
   m_Layer: 0
   m_Name: Johnny Dante
   m_TagString: Untagged
@@ -107,6 +110,45 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3241502096360711263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2563727563979040391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c09293efe8d4460b6d6e84e53fec758, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Animator>k__BackingField: {fileID: 8195876552609600844}
+--- !u!114 &5752016930677312049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2563727563979040391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff774d158e1f427db2efdb6dcf4aa32e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <View>k__BackingField: {fileID: 3241502096360711263}
+--- !u!114 &3373289848957143204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2563727563979040391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46add5bca9a444a2a6e625e7fa11f9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Controller>k__BackingField: {fileID: 5752016930677312049}
 --- !u!1 &5500272915976404991
 GameObject:
   m_ObjectHideFlags: 0
