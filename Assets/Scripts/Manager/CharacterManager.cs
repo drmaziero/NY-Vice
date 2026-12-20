@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Controller.AI;
 using Controller.StateMachine;
 using Model;
 using UnityEngine;
@@ -25,6 +27,8 @@ namespace Manager
         {
             var newCharacter = Instantiate(CharacterPrefabDictionary[characterIdId]);
             Characters.Add(newCharacter.GetComponent<CharacterStateMachine>());
+            newCharacter.AddComponent<AICharacterController>().SetStateMachine(newCharacter.GetComponent<CharacterStateMachine>());
+            newCharacter.GetComponent<AICharacterController>().StartCombat();
         }
     }
 

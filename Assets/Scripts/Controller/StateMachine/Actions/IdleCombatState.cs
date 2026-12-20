@@ -13,12 +13,11 @@ namespace Controller.StateMachine.Actions
 
         public override void OnStay()
         {
-            throw new System.NotImplementedException();
         }
 
         public override void OnExit()
         {
-            throw new System.NotImplementedException();
+            Controller.ExitIdleCombat();
         }
     }
 }

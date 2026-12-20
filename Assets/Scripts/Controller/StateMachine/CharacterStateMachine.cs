@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Controller.StateMachine.Actions;
 using UnityEngine;
 
@@ -16,6 +18,12 @@ namespace Controller.StateMachine
             ChangeState(idleCombatState);
         }
         
+        public void TryToWalk(List<Vector2> path)
+        {
+            var walkState = new WalkState(Controller, path);
+            ChangeState(walkState);
+        }
+        
         private void ChangeState(IState nextState)
         {
             if (CurrentState != null)
@@ -23,6 +31,12 @@ namespace Controller.StateMachine
 
             CurrentState = nextState;
             CurrentState.OnEnter();
+        }
+
+        private void Update()
+        {
+            if (CurrentState != null)
+                CurrentState.OnStay();
         }
     }
 }

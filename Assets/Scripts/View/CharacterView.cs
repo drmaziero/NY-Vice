@@ -6,6 +6,9 @@ namespace View
     {
         [field: SerializeField]
         private Animator Animator { get; set; }
+        
+        [field: SerializeField]
+        private SpriteRenderer SpriteRenderer { get; set; }
 
         private static readonly int IsPreCombatHash = Animator.StringToHash("IsPreCombat");
         private static readonly int IsInGameHash = Animator.StringToHash("IsInGame");
@@ -26,8 +29,36 @@ namespace View
         private static readonly int IsGrabbedHitHash = Animator.StringToHash("IsGrabbedHit");
         private static readonly int IsDefeatHash = Animator.StringToHash("IsDefeat");
 
-        public void SetIdleCombat()
+        public void StartIdleCombat()
+        {
+            Animator.SetBool(IsPreCombatHash, false);
+            Animator.SetBool(IsInGameHash, true);
+            Animator.SetBool(IsCombatEntryHash, false);
+            Animator.SetBool(IsMovingHash, false);
+            Animator.SetBool(IsAttackingHash, false);
+            Animator.SetBool(IsDodgingHash, false);
+            Animator.SetBool(IsCounterAttackingHash, false);
+            Animator.SetBool(IsJumpingHash, false);
+            Animator.SetBool(IsGettingUpHash, false);
+            Animator.SetBool(IsStunnedHash, false);
+            Animator.SetBool(IsStartGrabHash, false);
+        }
+
+        public void ExitIdleCombat()
         {
         }
+
+        public void StartWalk() => Animator.SetBool(IsMovingHash, true);
+        public void ExitWalk() => Animator.SetBool(IsMovingHash, false);
+
+        public void SetFacingDirection(Vector2 direction)
+        {
+            if (Mathf.Abs(direction.x) < 0.01f)
+                return;
+
+            SpriteRenderer.flipX = direction.x < 0f;
+        }
+        
+        
     }
 }
