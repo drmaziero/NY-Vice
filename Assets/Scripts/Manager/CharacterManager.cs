@@ -26,9 +26,12 @@ namespace Manager
         public void CreateCharacter(CharacterId characterIdId)
         {
             var newCharacter = Instantiate(CharacterPrefabDictionary[characterIdId]);
-            Characters.Add(newCharacter.GetComponent<CharacterStateMachine>());
-            newCharacter.AddComponent<AICharacterController>().SetStateMachine(newCharacter.GetComponent<CharacterStateMachine>());
-            newCharacter.GetComponent<AICharacterController>().StartCombat();
+            var stateMachine = newCharacter.GetComponent<CharacterStateMachine>();
+            newCharacter.AddComponent<AICharacterController>().SetStateMachine(stateMachine);
+            var aiController = newCharacter.GetComponent<AICharacterController>();
+            aiController.StartPreCombat();
+            
+            Characters.Add(stateMachine);
         }
     }
 

@@ -2,13 +2,13 @@ namespace Controller.StateMachine.Actions
 {
     public class IdleCombatState : ActionState
     {
-        public IdleCombatState(CharacterController controller) : base(controller)
+        public IdleCombatState(CharacterGameplayController gameplayController) : base(gameplayController)
         {
         }
 
         public override void OnEnter()
         {
-            Controller.SetIdleCombat();
+            GameplayController.SetIdleCombat();
         }
 
         public override void OnStay()
@@ -17,7 +17,7 @@ namespace Controller.StateMachine.Actions
 
         public override void OnExit()
         {
-            Controller.ExitIdleCombat();
+            GameplayController.ExitIdleCombat();
         }
     }
 }

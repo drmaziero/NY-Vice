@@ -140,7 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <View>k__BackingField: {fileID: 3241502096360711263}
   <Rigidbody>k__BackingField: {fileID: 6559944870913120761}
-  <MovementSpeed>k__BackingField: 3
+  <MovementSpeed>k__BackingField: 1.75
 --- !u!114 &3373289848957143204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46add5bca9a444a2a6e625e7fa11f9d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Controller>k__BackingField: {fileID: 5752016930677312049}
+  <GameplayController>k__BackingField: {fileID: 5752016930677312049}
 --- !u!50 &6559944870913120761
 Rigidbody2D:
   serializedVersion: 4

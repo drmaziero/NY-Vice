@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using Controller.AI.Behaviors;
 using Controller.StateMachine;
 using UnityEngine;
@@ -16,9 +14,13 @@ namespace Controller.AI
             StateMachine = stateMachine;
         }
 
-        public void StartCombat()
+        public void StartCombat() => ChangeBehavior(new PatrolBehaviorState(StateMachine));
+        public void StartPreCombat() => ChangeBehavior(new PreCombatBehavior(StateMachine, StartCombat));
+
+        private void ChangeBehavior(BehaviorState nextState)
         {
-            CurrentState = new PatrolBehaviorState(StateMachine);
+            CurrentState?.OnExit();
+            CurrentState = nextState;
             CurrentState.OnEnter();
         }
 

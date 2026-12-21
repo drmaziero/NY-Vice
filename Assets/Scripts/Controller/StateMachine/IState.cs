@@ -2,7 +2,7 @@ namespace Controller.StateMachine
 {
     public interface IState
     {
-        CharacterController Controller { get; }
+        CharacterGameplayController GameplayController { get; }
         void OnEnter();
         void OnStay();
         void OnExit();

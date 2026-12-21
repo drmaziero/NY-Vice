@@ -29,6 +29,8 @@ namespace View
         private static readonly int IsGrabbedHitHash = Animator.StringToHash("IsGrabbedHit");
         private static readonly int IsDefeatHash = Animator.StringToHash("IsDefeat");
 
+        private static readonly int CombatEntryStateHash = Animator.StringToHash("CombatEntry");
+
         public void StartIdleCombat()
         {
             Animator.SetBool(IsPreCombatHash, false);
@@ -50,6 +52,11 @@ namespace View
 
         public void StartWalk() => Animator.SetBool(IsMovingHash, true);
         public void ExitWalk() => Animator.SetBool(IsMovingHash, false);
+        public void StartPreCombat() => Animator.SetBool(IsPreCombatHash, true);
+        public void ExitPreCombat() => Animator.SetBool(IsPreCombatHash, false);
+        public void StartCombatEntry() => Animator.SetBool(IsCombatEntryHash, true);
+        public void ExitCombatEntry() => Animator.SetBool(IsCombatEntryHash, false);
+        
 
         public void SetFacingDirection(Vector2 direction)
         {
@@ -58,7 +65,14 @@ namespace View
 
             SpriteRenderer.flipX = direction.x < 0f;
         }
-        
+
+        public bool IsCombatEntryCompleted() => IsAnimationCompleted(CombatEntryStateHash);
+
+        private bool IsAnimationCompleted(int stateHash)
+        {
+            var stateInfo = Animator.GetCurrentAnimatorStateInfo(0);
+            return stateInfo.shortNameHash == stateHash && stateInfo.normalizedTime >= 0.99f;
+        }
         
     }
 }

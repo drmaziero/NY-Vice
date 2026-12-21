@@ -1,11 +1,10 @@
-using System;
 using UnityEngine;
 using View;
-using Random = UnityEngine.Random;
+
 
 namespace Controller
 {
-    public class CharacterController : MonoBehaviour
+    public class CharacterGameplayController : MonoBehaviour
     {
         [field: SerializeField]
         private CharacterView View { get; set; }
@@ -14,9 +13,6 @@ namespace Controller
         [field: SerializeField]
         private float MovementSpeed { get; set; }
         
-        private bool IsMotion { get; set; }
-        
-
         public void SetIdleCombat() => View.StartIdleCombat();
         public void ExitIdleCombat() => View.ExitIdleCombat();
 
@@ -33,6 +29,12 @@ namespace Controller
             Rigidbody.velocity = direction * MovementSpeed;
             View.SetFacingDirection(direction);
         }
-        
+
+        public void SetPreCombat() => View.StartPreCombat();
+        public void ExitPreCombat() => View.ExitPreCombat();
+        public void SetCombatEntry() => View.StartCombatEntry();
+        public void ExitCombatEntry() => View.ExitCombatEntry();
+        public bool IsCombatEntryCompleted() => View.IsCombatEntryCompleted();
+
     }
 }

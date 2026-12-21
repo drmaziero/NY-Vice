@@ -2,11 +2,11 @@ namespace Controller.StateMachine
 {
     public abstract class ActionState : IState
     {
-        public CharacterController Controller { get; private set; }
+        public CharacterGameplayController GameplayController { get; private set; }
 
-        protected ActionState(CharacterController controller)
+        protected ActionState(CharacterGameplayController gameplayController)
         {
-            Controller = controller;
+            GameplayController = gameplayController;
         }
 
         public abstract void OnEnter();
