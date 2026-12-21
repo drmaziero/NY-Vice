@@ -18,7 +18,7 @@ namespace Controller.AI
 
         public void StartCombat()
         {
-            CurrentState = new InGameBehaviorState(StateMachine);
+            CurrentState = new PatrolBehaviorState(StateMachine);
             CurrentState.OnEnter();
         }
 

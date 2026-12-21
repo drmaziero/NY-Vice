@@ -18,9 +18,9 @@ namespace Controller.StateMachine
             ChangeState(idleCombatState);
         }
         
-        public void TryToWalk(List<Vector2> path)
+        public void TryToWalk(List<Vector2> path, Action<int> onWaypointReached = null)
         {
-            var walkState = new WalkState(Controller, path);
+            var walkState = new WalkState(Controller, path, onWaypointReached);
             ChangeState(walkState);
         }
         
