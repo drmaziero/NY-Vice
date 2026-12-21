@@ -41,12 +41,11 @@ namespace Controller.AI.Behaviors
             IdleTimer -= Time.deltaTime;
             if (!(IdleTimer <= 0.0f)) return;
             InIdleState = false;
-            StateMachine.TryToWalk(new List<Vector2>() { Path[PathIndex] }, WalkTargetReached);
+            StateMachine.TryToWalk(new List<Vector2>() { Path[PathIndex] }, 0.05f, WalkTargetReached);
         }
 
         public override void OnExit()
         {
-            throw new System.NotImplementedException();
         }
 
         private void WalkTargetReached(int targetIndex)

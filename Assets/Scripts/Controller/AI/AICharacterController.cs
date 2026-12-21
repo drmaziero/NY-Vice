@@ -15,7 +15,8 @@ namespace Controller.AI
         }
 
         public void StartCombat() => ChangeBehavior(new PatrolBehaviorState(StateMachine));
-        public void StartPreCombat() => ChangeBehavior(new PreCombatBehavior(StateMachine, StartCombat));
+        public void StartPreCombat() => ChangeBehavior(new PreCombatBehaviorState(StateMachine, StartCombat));
+        public void StartPursuit(Rigidbody2D target) => ChangeBehavior(new PursuitBehaviorState(StateMachine, target));
 
         private void ChangeBehavior(BehaviorState nextState)
         {

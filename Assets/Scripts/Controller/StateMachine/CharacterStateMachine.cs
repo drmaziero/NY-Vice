@@ -18,10 +18,16 @@ namespace Controller.StateMachine
             ChangeState(idleCombatState);
         }
         
-        public void TryToWalk(List<Vector2> path, Action<int> onWaypointReached = null)
+        public void TryToWalk(List<Vector2> path, float offset, Action<int> onWaypointReached = null)
         {
-            var walkState = new WalkState(GameplayController, path, onWaypointReached);
+            var walkState = new WalkState(GameplayController, path, offset, onWaypointReached);
             ChangeState(walkState);
+        }
+
+        public void TryUpdatePathOnWalk(int index, Vector2 newPos)
+        {
+            if (CurrentState is WalkState state)
+                state.UpdatePath(index, newPos);
         }
 
         public void TryToPreCombat()

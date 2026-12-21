@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace Controller.AI.Behaviors
 {
-    public class PreCombatBehavior : BehaviorState
+    public class PreCombatBehaviorState : BehaviorState
     {
         private Action OnCompleted { get; }
         
         private float TimeToEntryCombat { get; set; } = 5.0f;
         private bool IsCombatEntry { get; set; } = false;
         
-        public PreCombatBehavior(CharacterStateMachine stateMachine, Action onCompleted = null) : base(stateMachine)
+        public PreCombatBehaviorState(CharacterStateMachine stateMachine, Action onCompleted = null) : base(stateMachine)
         {
             OnCompleted = onCompleted;
         }

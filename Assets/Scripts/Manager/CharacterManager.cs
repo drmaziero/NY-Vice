@@ -29,7 +29,9 @@ namespace Manager
             var stateMachine = newCharacter.GetComponent<CharacterStateMachine>();
             newCharacter.AddComponent<AICharacterController>().SetStateMachine(stateMachine);
             var aiController = newCharacter.GetComponent<AICharacterController>();
-            aiController.StartPreCombat();
+            var target = GameObject.FindGameObjectWithTag("Player");
+            aiController.StartPursuit(target.GetComponent<Rigidbody2D>());
+            //aiController.StartPreCombat();
             
             Characters.Add(stateMachine);
         }

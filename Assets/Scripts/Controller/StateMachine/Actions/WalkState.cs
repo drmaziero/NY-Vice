@@ -9,11 +9,13 @@ namespace Controller.StateMachine.Actions
         public event Action<int> OnWayPointReached;
         private List<Vector2> Path { get; set; }
         private int PathIndex { get; set; }
+        private float OffsetToFinish { get; set; }
         
-        public WalkState(CharacterGameplayController gameplayController, List<Vector2> path, Action<int> onWaypointReached) : base(gameplayController)
+        public WalkState(CharacterGameplayController gameplayController, List<Vector2> path, float offset, Action<int> onWaypointReached) : base(gameplayController)
         {
             Path = path;
             PathIndex = 0;
+            OffsetToFinish = offset;
             if (onWaypointReached != null)
                 OnWayPointReached += onWaypointReached;
         }
@@ -26,7 +28,7 @@ namespace Controller.StateMachine.Actions
         public override void OnStay()
         {
             var offset = Path[PathIndex] - GameplayController.Rigidbody.position;
-            if (offset.magnitude <= 0.05f)
+            if (offset.magnitude <= OffsetToFinish)
             {
                 OnWayPointReached?.Invoke(PathIndex);
                 PathIndex++;
@@ -40,6 +42,11 @@ namespace Controller.StateMachine.Actions
         public override void OnExit()
         {
             GameplayController.ExitWalk();
+        }
+
+        public void UpdatePath(int index, Vector2 newPos)
+        {
+            Path[index] = newPos;
         }
     }
 }
