@@ -1,4 +1,5 @@
 using Controller.AI.Behaviors;
+using Controller.AI.Behaviors.Attack.Melee;
 using Controller.StateMachine;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ namespace Controller.AI
         public void StartCombat() => ChangeBehavior(new PatrolBehaviorState(StateMachine));
         public void StartPreCombat() => ChangeBehavior(new PreCombatBehaviorState(StateMachine, StartCombat));
         public void StartPursuit(Rigidbody2D target) => ChangeBehavior(new PursuitBehaviorState(StateMachine, target));
+        public void SingleAttack() => ChangeBehavior(new SingleAttackBehaviorState(StateMachine, StartCombat));
 
         private void ChangeBehavior(BehaviorState nextState)
         {

@@ -41,6 +41,12 @@ namespace Controller.StateMachine
             var combatEntry = new CombatEntryState(GameplayController, onCompleted);
             ChangeState(combatEntry);
         }
+
+        public void TryToAttack(Action onCompleted = null)
+        {
+            var attack = new AttackState(GameplayController, onCompleted);
+            ChangeState(attack);
+        }
         
         private void ChangeState(IState nextState)
         {

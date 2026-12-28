@@ -35,6 +35,9 @@ namespace Controller
         public void SetCombatEntry() => View.StartCombatEntry();
         public void ExitCombatEntry() => View.ExitCombatEntry();
         public bool IsCombatEntryCompleted() => View.IsCombatEntryCompleted();
+        public void StartAttacking() => View.StartAttack();
+        public void StopAttacking() => View.ExitAttack();
+        public bool IsAttackCompleted() => View.IsAttackCompleted();
 
     }
 }

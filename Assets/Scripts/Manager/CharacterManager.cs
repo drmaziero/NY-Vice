@@ -30,8 +30,9 @@ namespace Manager
             newCharacter.AddComponent<AICharacterController>().SetStateMachine(stateMachine);
             var aiController = newCharacter.GetComponent<AICharacterController>();
             var target = GameObject.FindGameObjectWithTag("Player");
-            aiController.StartPursuit(target.GetComponent<Rigidbody2D>());
+            //aiController.StartPursuit(target.GetComponent<Rigidbody2D>());
             //aiController.StartPreCombat();
+            aiController.SingleAttack();
             
             Characters.Add(stateMachine);
         }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace View
@@ -31,6 +32,14 @@ namespace View
 
         private static readonly int CombatEntryStateHash = Animator.StringToHash("CombatEntry");
 
+        private static readonly List<int> AttackStateHash = new List<int>()
+        {
+            Animator.StringToHash("Jab"),
+            Animator.StringToHash("Punch"),
+            Animator.StringToHash("SecondJab"),
+            Animator.StringToHash("Uppercut")
+        };
+
         public void StartIdleCombat()
         {
             Animator.SetBool(IsPreCombatHash, false);
@@ -56,6 +65,8 @@ namespace View
         public void ExitPreCombat() => Animator.SetBool(IsPreCombatHash, false);
         public void StartCombatEntry() => Animator.SetBool(IsCombatEntryHash, true);
         public void ExitCombatEntry() => Animator.SetBool(IsCombatEntryHash, false);
+        public void StartAttack() => Animator.SetBool(IsAttackingHash, true);
+        public void ExitAttack() => Animator.SetBool(IsAttackingHash, false);
         
 
         public void SetFacingDirection(Vector2 direction)
@@ -66,12 +77,22 @@ namespace View
             SpriteRenderer.flipX = direction.x < 0f;
         }
 
-        public bool IsCombatEntryCompleted() => IsAnimationCompleted(CombatEntryStateHash);
+        public bool IsCombatEntryCompleted() => IsAnimationCompleted(CombatEntryStateHash, 0.99f);
+        public bool IsAttackCompleted() => IsAnimationCompletedOnList(AttackStateHash, 0.95f);
 
-        private bool IsAnimationCompleted(int stateHash)
+        private bool IsAnimationCompletedOnList(List<int> stateHashList, float targetTime)
+        {
+            var result = false;
+            foreach (var stateHash in stateHashList)
+                result = result || IsAnimationCompleted(stateHash, targetTime);
+
+            return result;
+        }
+        
+        private bool IsAnimationCompleted(int stateHash, float targetTime)
         {
             var stateInfo = Animator.GetCurrentAnimatorStateInfo(0);
-            return stateInfo.shortNameHash == stateHash && stateInfo.normalizedTime >= 0.99f;
+            return stateInfo.shortNameHash == stateHash && stateInfo.normalizedTime >= targetTime;
         }
         
     }
