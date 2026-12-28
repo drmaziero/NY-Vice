@@ -32,7 +32,8 @@ namespace Manager
             var target = GameObject.FindGameObjectWithTag("Player");
             //aiController.StartPursuit(target.GetComponent<Rigidbody2D>());
             //aiController.StartPreCombat();
-            aiController.SingleAttack();
+            //aiController.SingleAttack();
+            aiController.ComboAttack(3);
             
             Characters.Add(stateMachine);
         }

@@ -42,9 +42,9 @@ namespace Controller.StateMachine
             ChangeState(combatEntry);
         }
 
-        public void TryToAttack(Action onCompleted = null)
+        public void TryToAttack(int attackIndex, Action onCompleted = null)
         {
-            var attack = new AttackState(GameplayController, onCompleted);
+            var attack = new AttackState(GameplayController, attackIndex, onCompleted);
             ChangeState(attack);
         }
         

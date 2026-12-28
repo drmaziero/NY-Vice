@@ -78,16 +78,7 @@ namespace View
         }
 
         public bool IsCombatEntryCompleted() => IsAnimationCompleted(CombatEntryStateHash, 0.99f);
-        public bool IsAttackCompleted() => IsAnimationCompletedOnList(AttackStateHash, 0.95f);
-
-        private bool IsAnimationCompletedOnList(List<int> stateHashList, float targetTime)
-        {
-            var result = false;
-            foreach (var stateHash in stateHashList)
-                result = result || IsAnimationCompleted(stateHash, targetTime);
-
-            return result;
-        }
+        public bool IsAttackCompleted(int attackIndex) => IsAnimationCompleted(AttackStateHash[attackIndex], 0.95f);
         
         private bool IsAnimationCompleted(int stateHash, float targetTime)
         {
