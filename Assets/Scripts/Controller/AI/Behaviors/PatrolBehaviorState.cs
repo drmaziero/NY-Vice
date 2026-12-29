@@ -14,7 +14,7 @@ namespace Controller.AI.Behaviors
         private List<Vector2> Path { get; set; }
         private int PathIndex { get; set; }
         
-        public PatrolBehaviorState(CharacterStateMachine stateMachine) : base(stateMachine)
+        public PatrolBehaviorState(CharacterStateMachine stateMachine, Action onBehaviorCompleted) : base(stateMachine, onBehaviorCompleted)
         {
             Path = new List<Vector2>() { new Vector2(-3.0f, -1.5f), new Vector2(3.0f, -1.5f) };
             PathIndex = 0;

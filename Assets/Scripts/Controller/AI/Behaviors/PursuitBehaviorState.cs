@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Controller.StateMachine;
 using UnityEngine;
+using System;
 
 namespace Controller.AI.Behaviors
 {
@@ -8,7 +9,7 @@ namespace Controller.AI.Behaviors
     {
         private Rigidbody2D Target { get; set; }
         
-        public PursuitBehaviorState(CharacterStateMachine stateMachine, Rigidbody2D target) : base(stateMachine)
+        public PursuitBehaviorState(CharacterStateMachine stateMachine, Rigidbody2D target, Action onBehaviorCompleted) : base(stateMachine, onBehaviorCompleted)
         {
             Target = target;
         }

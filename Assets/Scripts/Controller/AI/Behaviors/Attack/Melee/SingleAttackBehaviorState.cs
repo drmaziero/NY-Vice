@@ -5,18 +5,16 @@ namespace Controller.AI.Behaviors.Attack.Melee
 {
     public class SingleAttackBehaviorState : BehaviorState
     {
-        private Action OnCompleted { get; set; }
         private int AttackIndex { get; set; }
         
-        public SingleAttackBehaviorState(CharacterStateMachine stateMachine, int attackIndex, Action onCompleted = null) : base(stateMachine)
+        public SingleAttackBehaviorState(CharacterStateMachine stateMachine, int attackIndex, Action onBehaviorCompleted) : base(stateMachine, onBehaviorCompleted)
         {
-            OnCompleted = onCompleted;
             AttackIndex = attackIndex;
         }
 
         public override void OnEnter()
         {
-           StateMachine.TryToAttack(AttackIndex, OnCompleted);
+           StateMachine.TryToAttack(AttackIndex, OnBehaviorCompleted);
         }
 
         public override void OnStay()

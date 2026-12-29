@@ -6,10 +6,12 @@ namespace Controller.AI.Behaviors
     public abstract class BehaviorState : IState
     {
         protected CharacterStateMachine StateMachine { get; private set; }
-        protected BehaviorState(CharacterStateMachine stateMachine)
+        protected Action OnBehaviorCompleted { get; private set; }
+        protected BehaviorState(CharacterStateMachine stateMachine, Action onBehaviorCompleted)
         {
             GameplayController = null;
             StateMachine = stateMachine;
+            OnBehaviorCompleted = onBehaviorCompleted;
         }
 
         public CharacterGameplayController GameplayController { get; }
